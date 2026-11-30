@@ -6,7 +6,7 @@
      Paste a form endpoint (e.g. a Formspree URL) below to receive
      enquiries directly. While it is empty, the form opens the visitor's
      email app with the message pre-filled, addressed to CONTACT_EMAIL. */
-  var FORM_ENDPOINT = '';
+  var FORM_ENDPOINT = 'https://formspree.io/f/xnpdkjzz';
   var CONTACT_EMAIL = 'contact@honeytreatgrp.com';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
