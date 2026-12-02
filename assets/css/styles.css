@@ -466,7 +466,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 
 /* ---------- Footer ---------- */
 .site-footer { background: var(--ink); color: rgba(255,255,255,.72); }
-.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr 1.2fr; gap: 48px; padding-top: 72px; padding-bottom: 56px; }
+.footer-top { display: grid; grid-template-columns: 1.4fr 1fr 1fr .7fr 1.2fr; gap: 32px; padding-top: 72px; padding-bottom: 56px; }
 .footer-brand img { height: 56px; width: auto; }
 .footer-brand p { margin-top: 20px; font-size: .95rem; max-width: 36ch; }
 .socials { display: flex; gap: 10px; margin-top: 24px; }

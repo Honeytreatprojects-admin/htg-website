@@ -246,6 +246,12 @@ def footer():
         <li>{icon("pin")}<span>{ADDRESS}</span></li>
       </ul>
     </div>
+    <div class="footer-col">
+      <h2>Honeytreat app</h2>
+      <ul><li><a href="https://app.honeytreatgroup.com" target="_blank" rel="noopener">Sign in</a></li></ul>
+      <h2 class="footer-sub">Legal</h2>
+      <ul><li><a href="terms.html">Terms of use</a></li><li><a href="privacy.html">Privacy policy</a></li></ul>
+    </div>
   </div>
   <div class="footer-bottom">
     <div class="container">
