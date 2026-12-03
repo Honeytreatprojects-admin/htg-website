@@ -232,10 +232,11 @@ def footer():
     <div class="footer-col">
       <h2>Group companies</h2>
       <ul>
-        <li><a href="services.html#construction">Honeytreat Limited</a></li>
+        <li><a href="https://honeytreatlmtd.com" target="_blank" rel="noopener">Honeytreat Limited</a></li>
         <li><a href="https://honeytreatglobal.com" rel="noopener" target="_blank">Honeytreat Global Services</a></li>
         <li><a href="https://honeytreatacademy.com" rel="noopener" target="_blank">Honeytreat Trade Academy</a></li>
-        <li><a href="csr.html">Samson Soyebi Foundation</a></li>
+        <li><a href="https://honeytreatdigital.com" target="_blank" rel="noopener">Honeytreat Digital Solutions</a></li>
+        <li><a href="https://samsonsoyebi.com" target="_blank" rel="noopener">Samson Soyebi Foundation</a></li>
       </ul>
     </div>
     <div class="footer-col">
