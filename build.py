@@ -216,8 +216,8 @@ def header(active):
 def footer():
     quick = "".join(f'<li><a href="{p}">{t}</a></li>' for p, t in NAV[1:]) + '<li><a href="contact.html">Contact us</a></li>'
     socials = "".join(f'<a href="{u}" aria-label="Honeytreat Group on {n.title()}" rel="noopener">{icon(n)}</a>' for n, u in SOCIAL.items())
-    phones = "".join(f'<a href="tel:{p.replace(" ", "")}">{p}</a><br>' for p in PHONES)
-    emails = "".join(f'<a href="mailto:{e}">{e}</a><br>' for e in EMAILS)
+    phones = "<br>".join(PHONES)
+    emails = "<br>".join(EMAILS)
     return f"""<footer class="site-footer">
   <div class="container footer-top">
     <div class="footer-brand">
@@ -244,7 +244,7 @@ def footer():
       <ul class="footer-contact">
         <li>{icon("phone")}<span>{phones}</span></li>
         <li>{icon("mail")}<span>{emails}</span></li>
-        <li>{icon("pin")}<span>{ADDRESS}</span></li>
+        <li>{icon("pin")}<span><a href="https://www.google.com/maps/search/?api=1&amp;query=9A%20Bankole%20Street%2C%20Magodo%20Phase%20I%2C%20Lagos%2C%20Nigeria" target="_blank" rel="noopener">{ADDRESS}</a></span></li>
       </ul>
     </div>
     <div class="footer-col">
