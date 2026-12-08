@@ -13,6 +13,9 @@
   /* ---------- 1. Image fade-in ---------- */
   document.querySelectorAll(".media img, .hex-img img, .work-card img").forEach(function (img) {
     if (img.complete && img.naturalWidth) return;
+    // Never hide the main above-the-fold image: it is the page's main content
+    // (Largest Contentful Paint), and a fade-in delays it.
+    if (img.getAttribute("fetchpriority") === "high") return;
     img.classList.add("img-fade");
     img.addEventListener("load", function () {
       if (img.naturalWidth) img.classList.add("is-loaded");

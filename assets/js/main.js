@@ -6,7 +6,7 @@
      Paste a form endpoint (e.g. a Formspree URL) below to receive
      enquiries directly. While it is empty, the form opens the visitor's
      email app with the message pre-filled, addressed to CONTACT_EMAIL. */
-  var FORM_ENDPOINT = 'https://formspree.io/f/xnpdkjzz';
+  var FORM_ENDPOINT = 'https://formspree.io/f/mdezkyly';
   var CONTACT_EMAIL = 'contact@honeytreatgrp.com';
 
   var $ = function (s, c) { return (c || document).querySelector(s); };
@@ -146,14 +146,16 @@
       email: 'Enter an email address like name@company.com.',
       phone: 'Enter a phone number with at least 10 digits.',
       enquiry: 'Choose what your enquiry is about.',
-      message: 'Add a short message so we can route it to the right team.'
+      message: 'Add a short message so we can route it to the right team.',
+      consent: 'Tick this box so we can respond to your enquiry.'
     };
     function validate(el) {
       var field = el.closest('.field');
       if (!field) return true;
       var v = el.value.trim();
       var ok = true;
-      if (el.required && !v) ok = false;
+      if (el.type === 'checkbox') ok = !el.required || el.checked;
+      else if (el.required && !v) ok = false;
       if (ok && el.type === 'email' && v) ok = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v);
       if (ok && el.type === 'tel' && v) ok = v.replace(/\D/g, '').length >= 10;
       field.classList.toggle('invalid', !ok);
@@ -164,6 +166,7 @@
     $$('input, select, textarea', form).forEach(function (el) {
       el.addEventListener('blur', function () { validate(el); });
       el.addEventListener('input', function () { if (el.closest('.field.invalid')) validate(el); });
+      if (el.type === 'checkbox') el.addEventListener('change', function () { validate(el); });
     });
 
     form.addEventListener('submit', function (e) {
