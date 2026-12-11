@@ -126,6 +126,22 @@
     apply();
   }
 
+  /* ---------- Map: load Google Maps only after the visitor asks ---------- */
+  $$('.map[data-map-src]').forEach(function (box) {
+    var btn = $('[data-map-load]', box);
+    if (!btn) return;
+    btn.addEventListener('click', function () {
+      var frame = document.createElement('iframe');
+      frame.src = box.getAttribute('data-map-src');
+      frame.title = box.getAttribute('data-map-title') || 'Map';
+      frame.setAttribute('referrerpolicy', 'no-referrer-when-downgrade');
+      frame.setAttribute('allowfullscreen', '');
+      box.innerHTML = '';
+      box.appendChild(frame);
+      frame.focus();
+    });
+  });
+
   /* ---------- Contact form ---------- */
   var form = $('#contact-form');
   if (form) {
